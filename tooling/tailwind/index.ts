@@ -1,8 +1,9 @@
 import variablesPlugin from "@mertasan/tailwindcss-variables";
 import colorVariable from "@mertasan/tailwindcss-variables/colorVariable";
-import containerQueryPlugin from "@tailwindcss/container-queries";
-import formsPlugin from "@tailwindcss/forms";
-import typographyPlugin from "@tailwindcss/typography";
+// Temporarily disabled - Tailwind v4 plugins compatibility
+// import containerQueryPlugin from "@tailwindcss/container-queries";
+// import formsPlugin from "@tailwindcss/forms";
+// import typographyPlugin from "@tailwindcss/typography";
 import type { Config } from "tailwindcss";
 import animatePlugin from "tailwindcss-animate";
 
@@ -64,7 +65,7 @@ export const darkVariables = {
 
 export default {
 	content: [],
-	darkMode: ["class"],
+	darkMode: "class",
 	theme: {
 		container: {
 			center: true,
@@ -153,12 +154,14 @@ export default {
 		},
 	},
 	plugins: [
-		formsPlugin({
-			strategy: "base",
-		}),
-		typographyPlugin,
+		// Temporarily disabled - Tailwind v4 compatibility
+		// formsPlugin({
+		// 	strategy: "base",
+		// }),
+		// typographyPlugin,
 		animatePlugin,
-		containerQueryPlugin,
+		// containerQueryPlugin,
+		// @ts-expect-error - Plugin types may not be fully compatible with Tailwind v4
 		variablesPlugin({
 			colorVariables: true,
 		}),

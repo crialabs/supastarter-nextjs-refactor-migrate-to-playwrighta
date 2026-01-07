@@ -1,12 +1,12 @@
 import type { Config } from "./types";
 
 export const config = {
-	// Internationalization
+	// Internacionalização
 	i18n: {
-		// Whether internationalization should be enabled (if disabled, you still need to define the locale you want to use below and set it as the default locale)
+		// Se a internacionalização deve estar habilitada (se desabilitada, você ainda precisa definir o locale que deseja usar abaixo e defini-lo como o locale padrão)
 		enabled: true,
-		// Define all locales here that should be available in the app
-		// You need to define a label that is shown in the language selector and a currency that should be used for pricing with this locale
+		// Define todos os locales aqui que devem estar disponíveis no app
+		// Você precisa definir um label que é exibido no seletor de idioma e uma moeda que deve ser usada para preços com este locale
 		locales: {
 			en: {
 				currency: "USD",
@@ -17,26 +17,26 @@ export const config = {
 				label: "Deutsch",
 			},
 		},
-		// The default locale is used if no locale is provided
+		// O locale padrão é usado se nenhum locale for fornecido
 		defaultLocale: "en",
-		// The default currency is used for pricing if no currency is provided
+		// A moeda padrão é usada para preços se nenhuma moeda for fornecida
 		defaultCurrency: "USD",
-		// The name of the cookie that is used to determine the locale
+		// O nome do cookie que é usado para determinar o locale
 		localeCookieName: "NEXT_LOCALE",
 	},
-	// Organizations
+	// Organizações
 	organizations: {
-		// Whether organizations are enabled in general
+		// Se as organizações estão habilitadas em geral
 		enable: false,
-		// Whether billing for organizations should be enabled (below you can enable it for users instead)
+		// Se a cobrança para organizações deve estar habilitada (abaixo você pode habilitar para usuários)
 		enableBilling: false,
-		// Whether the organization should be hidden from the user (use this for multi-tenant applications)
+		// Se a organização deve estar oculta do usuário (use isso para aplicações multi-tenant)
 		hideOrganization: true,
-		// Should users be able to create new organizations? Otherwise only admin users can create them
+		// Os usuários devem ser capazes de criar novas organizações? Caso contrário, apenas usuários admin podem criá-las
 		enableUsersToCreateOrganizations: false,
-		// Whether users should be required to be in an organization. This will redirect users to the organization page after sign in
+		// Se os usuários devem ser obrigados a estar em uma organização. Isso redirecionará os usuários para a página de organização após o login
 		requireOrganization: false,
-		// Define forbidden organization slugs. Make sure to add all paths that you define as a route after /app/... to avoid routing issues
+		// Define slugs de organizações proibidos. Certifique-se de adicionar todos os caminhos que você define como rota após /app/... para evitar problemas de roteamento
 		forbiddenOrganizationSlugs: [
 			"new-organization",
 			"admin",
@@ -44,76 +44,76 @@ export const config = {
 			"ai-demo",
 		],
 	},
-	// Users
+	// Usuários
 	users: {
-		// Whether billing should be enabled for users (above you can enable it for organizations instead)
+		// Se a cobrança deve estar habilitada para usuários (acima você pode habilitar para organizações)
 		enableBilling: true,
-		// Whether you want the user to go through an onboarding form after signup (can be defined in the OnboardingForm.tsx)
-		enableOnboarding: true,
+		// Se você deseja que o usuário passe por um formulário de onboarding após o cadastro (pode ser definido no OnboardingForm.tsx)
+		enableOnboarding: false,
 	},
-	// Authentication
+	// Autenticação
 	auth: {
-		// Whether users should be able to create accounts (otherwise users can only be by admins)
+		// Se os usuários devem ser capazes de criar contas (caso contrário, usuários só podem ser criados por admins)
 		enableSignup: true,
-		// Whether users should be able to sign in with a magic link
+		// Se os usuários devem ser capazes de fazer login com um magic link
 		enableMagicLink: false,
-		// Whether users should be able to sign in with a social provider
+		// Se os usuários devem ser capazes de fazer login com um provedor social
 		enableSocialLogin: false,
-		// Whether users should be able to sign in with a passkey
+		// Se os usuários devem ser capazes de fazer login com uma passkey
 		enablePasskeys: true,
-		// Whether users should be able to sign in with a password
+		// Se os usuários devem ser capazes de fazer login com senha
 		enablePasswordLogin: true,
-		// where users should be redirected after the sign in
+		// para onde os usuários devem ser redirecionados após o login
 		redirectAfterSignIn: "/app",
-		// where users should be redirected after logout
+		// para onde os usuários devem ser redirecionados após logout
 		redirectAfterLogout: "/",
-		// how long a session should be valid
+		// por quanto tempo uma sessão deve ser válida
 		sessionCookieMaxAge: 60 * 60 * 24 * 30,
 	},
-	// Mails
+	// E-mails
 	mails: {
-		// the from address for mails
+		// o endereço remetente dos e-mails
 		from: "hello@your-domain.com",
 	},
 	// Frontend
 	ui: {
-		// the themes that should be available in the app
+		// os temas que devem estar disponíveis no app
 		enabledThemes: ["light", "dark"],
-		// the default theme
+		// o tema padrão
 		defaultTheme: "light",
-		// the saas part of the application
+		// a parte saas da aplicação
 		saas: {
-			// whether the saas part should be enabled (otherwise all routes will be redirect to the marketing page)
+			// se a parte saas deve estar habilitada (caso contrário, todas as rotas serão redirecionadas para a página de marketing)
 			enabled: true,
-			// whether the sidebar layout should be used
+			// se o layout de sidebar deve ser usado
 			useSidebarLayout: true,
 		},
-		// the marketing part of the application
+		// a parte de marketing da aplicação
 		marketing: {
-			// whether the marketing features should be enabled (otherwise all routes will be redirect to the saas part)
-			enabled: false,
+			// se os recursos de marketing devem estar habilitados (caso contrário, todas as rotas serão redirecionadas para a parte saas)
+			enabled: true,
 		},
 	},
-	// Storage
+	// Armazenamento
 	storage: {
-		// define the name of the buckets for the different types of files
+		// define o nome dos buckets para os diferentes tipos de arquivos
 		bucketNames: {
 			avatars: process.env.NEXT_PUBLIC_AVATARS_BUCKET_NAME ?? "avatars",
 		},
 	},
 	contactForm: {
-		// whether the contact form should be enabled
+		// se o formulário de contato deve estar habilitado
 		enabled: true,
-		// the email to which the contact form messages should be sent
+		// o e-mail para o qual as mensagens do formulário de contato devem ser enviadas
 		to: "hello@your-domain.com",
-		// the subject of the email
+		// o assunto do e-mail
 		subject: "Contact form message",
 	},
-	// Payments
+	// Pagamentos
 	payments: {
-		// define the products that should be available in the checkout
+		// define os produtos que devem estar disponíveis no checkout
 		plans: {
-			// The free plan is treated differently. It will automatically be assigned if the user has no other plan.
+			// O plano gratuito é tratado de forma diferente. Ele será automaticamente atribuído se o usuário não tiver outro plano.
 			free: {
 				isFree: true,
 			},

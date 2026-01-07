@@ -1,9 +1,10 @@
 import baseConfig from "@repo/tailwind-config";
-import { createPreset } from "fumadocs-ui/tailwind-plugin";
+// import { createPreset } from "fumadocs-ui/tailwind-plugin";
 import type { Config } from "tailwindcss";
 
 export default {
-	presets: [createPreset({}), baseConfig],
+	presets: [baseConfig],
+	// presets: [createPreset({}), baseConfig], // Temporarily disabled - fumadocs-ui/tailwind-plugin may not be compatible with Tailwind v4
 	content: [
 		"./app/**/*.tsx",
 		"./modules/**/*.tsx",

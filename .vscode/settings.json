@@ -12,7 +12,10 @@
 		"editor.defaultFormatter": "biomejs.biome"
 	},
 	"tailwindCSS.experimental.classRegex": [
-		["cn\\(([^)]*)\\)", "[\"'`]([^\"'`]*).*?[\"'`]"]
+		[
+			"cn\\(([^)]*)\\)",
+			"[\"'`]([^\"'`]*).*?[\"'`]"
+		]
 	],
 	"editor.formatOnSave": true,
 	"editor.codeActionsOnSave": {
@@ -21,9 +24,16 @@
 	},
 	"typescript.preferences.importModuleSpecifier": "non-relative",
 	"typescript.tsdk": "node_modules/typescript/lib",
-	"i18n-ally.localesPaths": ["packages/i18n/translations"],
+	"i18n-ally.localesPaths": [
+		"packages/i18n/translations"
+	],
 	"i18n-ally.keystyle": "nested",
-	"i18n-ally.enabledFrameworks": ["next-intl"],
-	"i18n-ally.keysInUse": ["mail.organizationInvitation.headline"],
-	"i18n-ally.tabStyle": "tab"
+	"i18n-ally.enabledFrameworks": [
+		"next-intl"
+	],
+	"i18n-ally.keysInUse": [
+		"mail.organizationInvitation.headline"
+	],
+	"i18n-ally.tabStyle": "tab",
+	"biome.enabled": true
 }

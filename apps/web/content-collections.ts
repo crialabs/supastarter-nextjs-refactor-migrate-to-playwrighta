@@ -1,12 +1,8 @@
 import { defineCollection, defineConfig } from "@content-collections/core";
 import { compileMDX } from "@content-collections/mdx";
-import {
-	createDocSchema,
-	createMetaSchema,
-	transformMDX,
-} from "@fumadocs/content-collections/configuration";
-import rehypeShiki from "@shikijs/rehype";
+import { transformMDX } from "@fumadocs/content-collections/configuration";
 import { remarkImage } from "fumadocs-core/mdx-plugins";
+import { z } from "zod";
 import { config } from "../../config";
 
 function sanitizePath(path: string) {
@@ -29,7 +25,7 @@ const posts = defineCollection({
 	name: "posts",
 	directory: "content/posts",
 	include: "**/*.{mdx,md}",
-	schema: (z) => ({
+	schema: z.object({
 		title: z.string(),
 		date: z.string(),
 		image: z.string().optional(),
@@ -39,22 +35,14 @@ const posts = defineCollection({
 		excerpt: z.string().optional(),
 		tags: z.array(z.string()),
 		published: z.boolean(),
+		content: z.string(),
 	}),
 	transform: async (document, context) => {
-		const body = await compileMDX(context, document, {
-			rehypePlugins: [
-				[
-					rehypeShiki,
-					{
-						theme: "nord",
-					},
-				],
-			],
-		});
+		const mdx = await compileMDX(context, document);
 
 		return {
 			...document,
-			body,
+			mdx,
 			locale: getLocaleFromFilePath(document._meta.filePath),
 			path: sanitizePath(document._meta.path),
 		};
@@ -65,28 +53,48 @@ const legalPages = defineCollection({
 	name: "legalPages",
 	directory: "content/legal",
 	include: "**/*.{mdx,md}",
-	schema: (z) => ({
+	schema: z.object({
 		title: z.string(),
+		content: z.string(),
 	}),
 	transform: async (document, context) => {
-		const body = await compileMDX(context, document);
+		const mdx = await compileMDX(context, document);
 
 		return {
 			...document,
-			body,
+			mdx,
 			locale: getLocaleFromFilePath(document._meta.filePath),
 			path: sanitizePath(document._meta.path),
 		};
 	},
 });
 
+// Schemas manuais para docs baseados na estrutura esperada pelo fumadocs
+const docsSchema = z.object({
+	title: z.string(),
+	description: z.string().optional(),
+	icon: z.string().optional(),
+	full: z.boolean().optional(),
+	_openapi: z.string().optional(),
+	content: z.string(),
+});
+
+const metaSchema = z.object({
+	title: z.string().optional(),
+	description: z.string().optional(),
+	pages: z.array(z.string()).optional(),
+	icon: z.string().optional(),
+	root: z.boolean().optional(),
+	defaultOpen: z.boolean().optional(),
+});
+
 const docs = defineCollection({
 	name: "docs",
 	directory: "content/docs",
 	include: "**/*.mdx",
-	schema: createDocSchema,
-	transform: async (document, context) =>
-		transformMDX(document, context, {
+	schema: docsSchema,
+	transform: async (document, context) => {
+		const result = await transformMDX(document as any, context as any, {
 			remarkPlugins: [
 				[
 					remarkImage,
@@ -95,7 +103,9 @@ const docs = defineCollection({
 					},
 				],
 			],
-		}),
+		});
+		return result as any;
+	},
 });
 
 const docsMeta = defineCollection({
@@ -103,7 +113,7 @@ const docsMeta = defineCollection({
 	directory: "content/docs",
 	include: "**/meta.json",
 	parser: "json",
-	schema: createMetaSchema,
+	schema: metaSchema,
 });
 
 export default defineConfig({

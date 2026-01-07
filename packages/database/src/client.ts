@@ -1,7 +1,13 @@
 import { PrismaClient } from "@prisma/client";
 
 const prismaClientSingleton = () => {
-	return new PrismaClient();
+	if (!process.env.DATABASE_URL) {
+		throw new Error("DATABASE_URL environment variable is not set");
+	}
+	
+	return new PrismaClient({
+		adapter: process.env.DATABASE_URL,
+	});
 };
 
 declare global {

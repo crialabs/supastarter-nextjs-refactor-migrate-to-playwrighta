@@ -33,7 +33,7 @@ const getS3Client = () => {
 	}
 
 	s3Client = new S3Client({
-		region: "auto",
+		region: "us-east-1",
 		endpoint: s3Endpoint,
 		forcePathStyle: true,
 		credentials: {

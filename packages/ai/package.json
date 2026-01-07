@@ -1,16 +1,16 @@
 {
 	"dependencies": {
-		"@ai-sdk/anthropic": "^1.0.6",
-		"@ai-sdk/openai": "^1.0.13",
-		"@ai-sdk/react": "^1.0.7",
-		"ai": "^4.0.27",
-		"openai": "^4.77.0"
+		"@ai-sdk/anthropic": "3.0.7",
+		"@ai-sdk/openai": "3.0.7",
+		"@ai-sdk/react": "3.0.14",
+		"ai": "6.0.14",
+		"openai": "6.15.0"
 	},
 	"devDependencies": {
-		"@biomejs/biome": "1.9.4",
+		"@biomejs/biome": "2.3.11",
 		"@repo/tsconfig": "workspace:*",
-		"@types/react": "19.0.3",
-		"typescript": "5.7.2"
+		"@types/react": "19.2.7",
+		"typescript": "5.9.3"
 	},
 	"main": "./index.ts",
 	"name": "@repo/ai",

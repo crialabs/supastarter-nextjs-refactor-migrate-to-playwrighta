@@ -196,7 +196,7 @@ export type Invitation = z.infer<typeof InvitationSchema>
 
 export const PurchaseSchema = z.object({
   type: PurchaseTypeSchema,
-  id: z.string().cuid(),
+  id: z.cuid(),
   organizationId: z.string().nullable(),
   userId: z.string().nullable(),
   customerId: z.string(),

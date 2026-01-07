@@ -1,16 +1,16 @@
 {
 	"dependencies": {
-		"@prisma/client": "^6.1.0",
+		"@prisma/client": "7.2.0",
 		"@repo/config": "workspace:*",
-		"zod": "^3.24.1"
+		"zod": "4.3.5"
 	},
 	"devDependencies": {
-		"@biomejs/biome": "1.9.4",
+		"@biomejs/biome": "2.3.11",
 		"@repo/tsconfig": "workspace:*",
-		"@types/node": "22.10.5",
-		"dotenv-cli": "^8.0.0",
-		"prisma": "^6.1.0",
-		"zod-prisma-types": "^3.2.1"
+		"@types/node": "22.0.3",
+		"dotenv-cli": "^11.0.0",
+		"prisma": "7.2.0",
+		"zod-prisma-types": "^3.3.10"
 	},
 	"main": "./index.ts",
 	"name": "@repo/database",
