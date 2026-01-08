@@ -19,8 +19,8 @@ importers:
         specifier: workspace:*
         version: link:tooling/typescript
       '@types/node':
-        specifier: 22.0.3
-        version: 22.0.3
+        specifier: 25.0.3
+        version: 25.0.3
       dotenv-cli:
         specifier: ^11.0.0
         version: 11.0.0
@@ -266,8 +266,8 @@ importers:
         specifier: ^2.0.13
         version: 2.0.13
       '@types/node':
-        specifier: 22.0.3
-        version: 22.0.3
+        specifier: 25.0.3
+        version: 25.0.3
       '@types/nprogress':
         specifier: ^0.2.3
         version: 0.2.3
@@ -467,8 +467,8 @@ importers:
         specifier: 2.3.11
         version: 2.3.11
       '@types/node':
-        specifier: 22.0.3
-        version: 22.0.3
+        specifier: 25.0.3
+        version: 25.0.3
 
   packages/database:
     dependencies:
@@ -489,8 +489,8 @@ importers:
         specifier: workspace:*
         version: link:../../tooling/typescript
       '@types/node':
-        specifier: 22.0.3
-        version: 22.0.3
+        specifier: 25.0.3
+        version: 25.0.3
       dotenv-cli:
         specifier: ^11.0.0
         version: 11.0.0
@@ -517,8 +517,8 @@ importers:
         specifier: workspace:*
         version: link:../../tooling/typescript
       '@types/node':
-        specifier: 22.0.3
-        version: 22.0.3
+        specifier: 25.0.3
+        version: 25.0.3
 
   packages/logs:
     dependencies:
@@ -536,8 +536,8 @@ importers:
         specifier: workspace:*
         version: link:../../tooling/typescript
       '@types/node':
-        specifier: 22.0.3
-        version: 22.0.3
+        specifier: 25.0.3
+        version: 25.0.3
 
   packages/mail:
     dependencies:
@@ -3508,9 +3508,6 @@ packages:
   '@types/ms@2.1.0':
     resolution: {integrity: sha512-GsCCIZDE/p3i96vtEqx+7dBUGXrc7zeSK3wwPHIaRThS+9OhWIXRqzs4d6k1SVU8g91DrNRWxWUGhp5KXQb2VA==}
 
-  '@types/node@22.0.3':
-    resolution: {integrity: sha512-/e0NZtK2gs6Vk2DoyrXSZZ4AlamqTkx0CcKx1Aq8/P4ITlRgU9OtVf5fl+LXkWWJce1M89pkSlH6lJJEnK7bQA==}
-
   '@types/node@25.0.3':
     resolution: {integrity: sha512-W609buLVRVmeW693xKfzHeIV6nJGGz98uCPfeXI1ELMLXVeKYZ9m15fAMSaUPBHYLGFsVRcMmSCksQOrZV9BYA==}
 
@@ -6387,9 +6384,6 @@ packages:
   uint8array-extras@1.5.0:
     resolution: {integrity: sha512-rvKSBiC5zqCCiDZ9kAOszZcDvdAHwwIKJG33Ykj43OKcWsnmcBRL09YTU4nOeHZ8Y2a7l1MgTd08SBe9A8Qj6A==}
     engines: {node: '>=18'}
-
-  undici-types@6.11.1:
-    resolution: {integrity: sha512-mIDEX2ek50x0OlRgxryxsenE5XaQD4on5U2inY7RApK3SOJpofyw7uW2AyfMKkhAxXIceo2DeWGVGwyvng1GNQ==}
 
   undici-types@7.16.0:
     resolution: {integrity: sha512-Zz+aZWSj8LE6zoxD+xrjh4VfkIG8Ya6LvYkZqtUQGJPZjYl53ypCaUwWqo7eI0x66KBGeRo+mlBEkMSeSZ38Nw==}
@@ -9663,10 +9657,6 @@ snapshots:
 
   '@types/ms@2.1.0': {}
 
-  '@types/node@22.0.3':
-    dependencies:
-      undici-types: 6.11.1
-
   '@types/node@25.0.3':
     dependencies:
       undici-types: 7.16.0
@@ -12880,8 +12870,6 @@ snapshots:
   ufo@1.6.2: {}
 
   uint8array-extras@1.5.0: {}
-
-  undici-types@6.11.1: {}
 
   undici-types@7.16.0: {}
 
