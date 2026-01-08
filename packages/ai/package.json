@@ -2,7 +2,7 @@
 	"dependencies": {
 		"@ai-sdk/anthropic": "3.0.7",
 		"@ai-sdk/openai": "3.0.7",
-		"@ai-sdk/react": "3.0.14",
+		"@ai-sdk/react": "3.0.23",
 		"ai": "6.0.14",
 		"openai": "6.15.0"
 	},
