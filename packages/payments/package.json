@@ -5,7 +5,7 @@
 		"@repo/database": "workspace:*",
 		"@repo/logs": "workspace:*",
 		"chargebee-typescript": "^2.53.0",
-		"stripe": "20.1.1"
+		"stripe": "20.1.2"
 	},
 	"devDependencies": {
 		"@biomejs/biome": "2.3.11",
