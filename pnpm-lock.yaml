@@ -621,8 +621,8 @@ importers:
         specifier: ^2.53.0
         version: 2.53.0
       stripe:
-        specifier: 20.1.1
-        version: 20.1.1(@types/node@25.0.3)
+        specifier: 20.1.2
+        version: 20.1.2(@types/node@25.0.3)
     devDependencies:
       '@biomejs/biome':
         specifier: 2.3.11
@@ -6173,8 +6173,8 @@ packages:
     engines: {node: '>=0.10.0'}
     hasBin: true
 
-  stripe@20.1.1:
-    resolution: {integrity: sha512-yD2jgS2QfqQOXxF3ByB/BcRTGChor/OxhK1211AvQPkzkTV7qCg7z/whOdhNCX0AZkNjBpicoViqC5TMvaxM9w==}
+  stripe@20.1.2:
+    resolution: {integrity: sha512-qU+lQRRJnTxmyvglYBPE24/IepncmywsAg0GDTsTdP2pb+3e3RdREHJZjKgqCmv0phPxN/nmgNPnIPPH8w0P4A==}
     engines: {node: '>=16'}
     peerDependencies:
       '@types/node': '>=16'
@@ -12662,7 +12662,7 @@ snapshots:
     dependencies:
       get-stdin: 4.0.1
 
-  stripe@20.1.1(@types/node@25.0.3):
+  stripe@20.1.2(@types/node@25.0.3):
     dependencies:
       qs: 6.14.1
     optionalDependencies:
