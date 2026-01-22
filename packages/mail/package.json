@@ -5,7 +5,7 @@
 		"@repo/config": "workspace:*",
 		"@repo/i18n": "workspace:*",
 		"@repo/logs": "workspace:*",
-		"lodash-es": "^4.17.22",
+		"lodash-es": "^4.17.23",
 		"next-intl": "4.7.0",
 		"nodemailer": "7.0.12",
 		"react": "19.2.3",
