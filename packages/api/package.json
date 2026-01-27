@@ -13,7 +13,7 @@
 		"@repo/utils": "workspace:*",
 		"@scalar/hono-api-reference": "0.9.30",
 		"@sindresorhus/slugify": "3.0.0",
-		"hono": "^4.11.3",
+		"hono": "^4.11.7",
 		"hono-openapi": "1.1.2",
 		"nanoid": "^5.1.6",
 		"openai": "6.15.0",
